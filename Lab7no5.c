@@ -1,29 +1,11 @@
 #include <stdio.h>
-void printHead(int w);
-void printBody(int w, int h);
-
-int main(){
-    int width, height;
-    scanf("%d %d", &width, &height);
-    printHead(width);
-    printBody(width, height);
-    printHead(width);
+long convert(long h, long m, long s);
+int main() {
+    long h, m, s;
+    scanf("%ld %ld %ld", &h, &m, &s);
+    printf("%ld\n", convert(h, m, s));
+    return 0;
 }
-
-void printHead(int w){
-    int i;
-    for(int i=0;i<w;i++){
-        printf("* ");
-    }
-    printf("\n");
-}
-
-void printBody(int w, int h){
-    int i,j;
-    for(int i=0;i<h-2;i++){
-        printf("* ");
-    } for(int j=0;j<w-2;j++){
-        printf("  ");
-    }
-    printf("*\n");
+long convert(long h, long m, long s) {
+    return h * 3600 + m * 60 + s;
 }
